@@ -1,0 +1,29 @@
+[theme]
+# Custom theme for the T5 Summarizer app
+primaryColor = "#aa3bff"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f4f3ec"
+textColor = "#6b6375"
+font = "sans serif"
+
+[server]
+# Server configuration
+port = 8501
+headless = true
+enableCORS = false
+enableXsrfProtection = false
+
+[browser]
+# Browser configuration
+gatherUsageStats = false
+serverAddress = "localhost"
+serverPort = 8501
+
+[runner]
+# Runner configuration
+magicEnabled = true
+
+[logger]
+# Logger configuration
+level = "info"
+messageFormat = "%(asctime)s %(levelname)s %(name)s %(message)s"
