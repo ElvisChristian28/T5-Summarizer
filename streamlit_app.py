@@ -9,6 +9,8 @@ import torch
 from transformers import T5ForConditionalGeneration, T5Tokenizer
 from pathlib import Path
 
+MODEL_ID = "elvisss28/t5-small-samsum"
+
 # Page configuration
 st.set_page_config(
     page_title="T5 Text Summarizer",
@@ -44,16 +46,10 @@ st.markdown("""
 @st.cache_resource(show_spinner="Loading T5 model...")
 def load_model_and_tokenizer():
     """Load the fine-tuned T5 model and tokenizer. Cached across reruns."""
-    BASE_DIR = Path(__file__).resolve().parent
-    checkpoint_dir = BASE_DIR / "checkpoint-176784"
-
     device = "cuda" if torch.cuda.is_available() else "cpu"
 
     tokenizer = T5Tokenizer.from_pretrained("t5-small")
-    model = T5ForConditionalGeneration.from_pretrained(
-        checkpoint_dir,
-        local_files_only=True
-    ).to(device)
+    model = T5ForConditionalGeneration.from_pretrained(MODEL_ID).to(device)
     model.eval()
 
     return model, tokenizer, device
